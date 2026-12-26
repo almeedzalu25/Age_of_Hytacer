@@ -1,0 +1,20 @@
+Lanjutkan proyek browser game 3D THE CANON OF HYTACER v1.2.0 yang terlampir (checkpoint dari THE_CANON_OF_HYTACER_tahap3.zip). Jangan mulai dari nol dan jangan ubah Tahap 1–3 yang sudah lolos uji (26/26 PASS).
+
+Baca dulu hanya 3 berkas ini untuk menghemat konteks:
+- documentation/module-status.md
+- documentation/canon-reference.md
+- config/bosses.js (serta config/levels.js dan config/missions.js)
+
+Status saat ini:
+- Tahap 1 (guling, kombo massal, Serangan Langit): DONE
+- Tahap 2 (sistem misi, jurnal J, kompas, peta, save v2 + migrasi v1): DONE
+- Tahap 3 (kerangka 33 level & raja + raja Lv.1–5 detail): DONE
+- Gelombang 1 (15 modul inti): DONE
+- Bundler: pakai `python tools/build.py` jika node/esbuild tidak tersedia (jangan hapus build.sh/build.bat). Jangan pakai `THREE.RingGeometry` karena tree-shaken di `tools/vendor_preamble.js`; gunakan `BufferGeometry`.
+
+Tugas sesi ini — Tahap 4A:
+1. Rinci raja & rantai misi level 6 sampai 11 (penutup Babak I: Lereng Beku, Gua Es, Desa Tambang, Padang Badai, Hutan Tua, Kuil Hutan) di config/bosses.js dan config/missions.js, plus mekanik khasnya di js/combat/bossSystem.js bila perlu.
+2. Tandai semua nama/angka baru sebagai PROPOSAL, jangan ubah data CANON, jangan pakai Math.random() di js/world/.
+3. Bangun ulang dist/game.bundle.js, uji otomatis headless (spawn, transisi fase, mekanik khas, kalah, save/load, dan zero runtime errors) untuk raja Lv.6–11.
+4. Perbarui documentation/module-status.md & known-limitations.md dengan jujur.
+5. Buat ZIP baru THE_CANON_OF_HYTACER_tahap4a.zip, verifikasi ekstraksinya, dan laporkan singkat dalam bahasa Indonesia.

@@ -1,0 +1,125 @@
+/* hud.css — antarmuka dalam permainan (tidak mengganggu pemandangan) */
+#hud { position: fixed; inset: 0; z-index: 10; pointer-events: none; font-size: 14px; }
+#vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(190, 20, 20, 0) 100%); transition: background 0.25s; }
+#vignette.hurt { background: radial-gradient(ellipse at center, transparent 40%, rgba(190, 20, 20, 0.5) 100%); transition: none; }
+#vignette.low { animation: pulse 1.2s infinite; }
+@keyframes pulse { 0%, 100% { background: radial-gradient(ellipse at center, transparent 55%, rgba(150, 10, 10, 0.12) 100%); } 50% { background: radial-gradient(ellipse at center, transparent 45%, rgba(150, 10, 10, 0.32) 100%); } }
+
+#hudBars { position: absolute; left: 22px; bottom: 22px; width: min(320px, 44vw); text-shadow: 0 1px 4px #000; }
+.hudName { font-family: var(--serif); letter-spacing: 0.12em; font-size: 13px; color: var(--ink-dim); margin-bottom: 4px; }
+.barWrap { position: relative; height: 12px; background: rgba(0, 0, 0, 0.55); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 3px; overflow: hidden; margin-bottom: 5px; }
+.barWrap.st { height: 7px; }
+.barWrap > div { height: 100%; width: 100%; transition: width 0.12s linear; }
+#hpFill { background: linear-gradient(180deg, #e0716b, #a63a36); }
+#stFill { background: linear-gradient(180deg, #e8d57e, #b79c3c); }
+#hpText { position: absolute; inset: 0; font-size: 10px; line-height: 12px; text-align: center; color: #fff; }
+
+#hudInfo { position: absolute; right: 22px; top: 18px; text-align: right; line-height: 1.5; color: var(--ink); text-shadow: 0 1px 4px #000; font-size: 13px; }
+#hudTime { font-family: var(--serif); font-size: 20px; color: var(--ice); }
+#hudWeather, #hudPlace, #hudKills { color: var(--ink-dim); }
+
+#targetBox { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); width: min(300px, 50vw); text-align: center; text-shadow: 0 1px 4px #000; }
+#targetName { font-family: var(--serif); letter-spacing: 0.1em; font-size: 13px; margin-bottom: 3px; }
+.barWrap.enemy { height: 8px; }
+#targetFill { background: linear-gradient(180deg, #d77a52, #983c22); }
+
+#lockMark { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border: 2px solid var(--gold); transform: rotate(45deg); border-radius: 3px; opacity: 0.9; box-shadow: 0 0 8px rgba(227, 192, 122, 0.6); }
+#crosshair { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; border-radius: 50%; background: rgba(255, 255, 255, 0.55); }
+
+#prompt { position: absolute; left: 50%; bottom: 17%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 8px 16px; background: rgba(6, 12, 24, 0.72); border: 1px solid var(--line); border-radius: 6px; text-shadow: 0 1px 3px #000; }
+.key { display: inline-block; min-width: 26px; padding: 2px 8px; text-align: center; font-weight: 700; color: #111; background: var(--gold); border-radius: 4px; }
+
+#combatText { position: absolute; left: 50%; top: 36%; transform: translateX(-50%); font-family: var(--serif); font-size: 26px; letter-spacing: 0.2em; color: #fff; text-shadow: 0 0 14px rgba(143, 195, 255, 0.9), 0 2px 4px #000; opacity: 0; transition: opacity 0.25s; }
+#combatText.show { opacity: 1; transition: none; }
+#toast { position: absolute; left: 50%; top: 14%; transform: translateX(-50%); max-width: 70vw; padding: 9px 18px; background: rgba(6, 12, 24, 0.75); border: 1px solid var(--line); border-radius: 6px; text-align: center; text-shadow: 0 1px 3px #000; }
+#dialog { position: absolute; left: 50%; bottom: 26%; transform: translateX(-50%); width: min(560px, 86vw); padding: 12px 18px; background: rgba(6, 12, 24, 0.82); border: 1px solid var(--gold); border-radius: 8px; }
+#dialogName { font-family: var(--serif); color: var(--gold); letter-spacing: 0.1em; margin-bottom: 4px; }
+#dialogText { line-height: 1.5; }
+#hints { position: absolute; left: 50%; bottom: 5px; transform: translateX(-50%); font-size: 11px; color: var(--ink-dim); text-align: center; width: 92vw; opacity: 0.85; transition: opacity 2s; text-shadow: 0 1px 3px #000; }
+#hints.fade { opacity: 0; }
+#hints b { color: var(--ice); }
+
+#debug { position: fixed; left: 10px; top: 10px; z-index: 30; padding: 8px 12px; background: rgba(0, 0, 0, 0.78); border: 1px solid var(--line); border-radius: 6px; font: 11px/1.4 ui-monospace, Consolas, monospace; color: #bff0c8; max-width: 380px; pointer-events: auto; }
+#debugInfo { white-space: pre; margin-bottom: 6px; }
+#debugTune { display: flex; flex-direction: column; gap: 3px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 6px; }
+.dRow { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; color: #e9f1fb; }
+.dRow input[type=range] { width: 120px; }
+.dBtnRow { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.dBtn { padding: 3px 7px; font-size: 11px; border-radius: 4px; background: rgba(42,74,120,0.85); color: #fff; border: 1px solid var(--line); cursor: pointer; }
+
+/* Serangan Langit, kombo, poise, boss, kompas, misi */
+#hudXp { font-family: var(--sans); font-size: 11px; color: var(--ice); margin-left: 8px; letter-spacing: 0.04em; }
+.barWrap.sky { height: 11px; border-color: rgba(127, 212, 255, 0.35); }
+#skyFill { background: linear-gradient(90deg, #3c78b8, #7fd4ff); }
+#skyWrap.ready { border-color: #9be8ff; box-shadow: 0 0 14px rgba(127, 212, 255, 0.8); animation: skyGlow 1.1s infinite alternate; }
+@keyframes skyGlow { from { box-shadow: 0 0 8px rgba(127, 212, 255, 0.5); } to { box-shadow: 0 0 20px rgba(160, 232, 255, 1); } }
+#skyText { position: absolute; inset: 0; font-size: 9px; line-height: 11px; text-align: center; color: #fff; letter-spacing: 0.08em; font-weight: 700; }
+
+#comboBox { position: absolute; right: 26px; top: 44%; text-align: right; text-shadow: 0 0 12px rgba(227, 192, 122, 0.85), 0 2px 4px #000; }
+#comboNum { font-family: var(--serif); font-size: 30px; color: var(--gold); letter-spacing: 0.08em; }
+#comboSub { font-size: 11px; color: var(--ice); letter-spacing: 0.22em; }
+
+.barWrap.poise { height: 4px; background: rgba(0, 0, 0, 0.5); margin-top: -2px; }
+#targetPoiseFill, #bossPoiseFill { background: linear-gradient(90deg, #e0c36e, #f5e6a3); }
+#targetPoiseFill.broken, #bossPoiseFill.broken { background: #ff4a3d; animation: poiseBlink 0.35s infinite alternate; }
+@keyframes poiseBlink { from { opacity: 0.55; } to { opacity: 1; } }
+
+#bossBar { position: absolute; left: 50%; bottom: 54px; transform: translateX(-50%); width: min(560px, 76vw); text-shadow: 0 1px 4px #000; }
+.bossHead { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+#bossName { font-family: var(--serif); font-size: 18px; color: #ffefe8; letter-spacing: 0.08em; }
+#bossEpithet { font-size: 12px; color: var(--gold); }
+.barWrap.bossHp { height: 14px; border-color: rgba(255, 110, 90, 0.55); position: relative; }
+#bossFill { background: linear-gradient(180deg, #e85d4d, #8d1f18); }
+#bossTicks i { position: absolute; top: 0; bottom: 0; width: 2px; background: rgba(255, 255, 255, 0.7); }
+.bossFoot { display: flex; align-items: center; gap: 10px; }
+.bossPoise { flex: 1; height: 5px; margin: 0; }
+#bossPhase { font-size: 11px; color: #ffd0c7; letter-spacing: 0.08em; white-space: nowrap; }
+
+#questHud { position: absolute; left: 22px; top: 18px; max-width: 280px; padding: 8px 12px; background: rgba(6, 12, 24, 0.62); border-left: 3px solid var(--gold); border-radius: 4px; text-shadow: 0 1px 3px #000; }
+#questTitle { font-family: var(--serif); color: var(--gold); font-size: 13px; margin-bottom: 3px; }
+#questObj { font-size: 12px; line-height: 1.45; color: var(--ink); }
+#questObj .done { color: #7ee09b; text-decoration: line-through; }
+.questHint { font-size: 10px; color: var(--ink-dim); margin-top: 4px; }
+
+#compass { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); width: min(360px, 58vw); height: 34px; text-align: center; text-shadow: 0 1px 3px #000; }
+.compassLine { position: absolute; left: 0; right: 0; top: 10px; height: 1px; background: linear-gradient(90deg, transparent, rgba(143,195,255,0.65), transparent); }
+#compassMark { position: absolute; top: 1px; transform: translateX(-50%); color: var(--gold); font-size: 14px; }
+#compassLabel { position: absolute; top: 17px; left: 0; right: 0; font-size: 11px; color: var(--ink-dim); }
+#worldMark { position: absolute; transform: translate(-50%, -100%); text-align: center; color: var(--gold); text-shadow: 0 1px 4px #000; font-size: 11px; pointer-events: none; }
+#worldMark .wmIcon { font-size: 16px; }
+
+/* Panel Jurnal & Skill */
+.overlayPanel { position: fixed; inset: 0; z-index: 45; display: flex; align-items: center; justify-content: center; background: rgba(4, 9, 18, 0.78); pointer-events: auto; }
+.jShell { width: min(820px, 94vw); max-height: 86vh; display: flex; flex-direction: column; background: rgba(10, 18, 32, 0.96); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.jHeader { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.jHeader button { padding: 6px 12px; font-size: 13px; }
+.jTabs { display: flex; gap: 4px; padding: 8px 18px; border-bottom: 1px solid rgba(143,195,255,0.16); flex-wrap: wrap; }
+.jTabs button { padding: 6px 14px; font-size: 13px; background: rgba(20, 36, 62, 0.5); }
+.jTabs button.active { background: #2d5590; border-color: var(--ice); color: #fff; }
+.jBody { padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.jCard { padding: 12px 14px; border: 1px solid var(--gold); border-radius: 8px; background: rgba(20, 32, 54, 0.75); }
+.jCard h3 { margin: 4px 0 6px; font-family: var(--serif); color: #fff; }
+.jMeta { font-size: 11px; color: var(--gold); letter-spacing: 0.14em; }
+.jObjs { list-style: none; padding: 0; margin: 8px 0; font-size: 13px; }
+.jObjs li.done { color: #7ee09b; }
+.jRow { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 12px; border: 1px solid rgba(143,195,255,0.2); border-radius: 6px; background: rgba(14,24,42,0.7); }
+.jRow.done { opacity: 0.72; }
+.jLevelGrid, .jSkillGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 8px; }
+.jLv, .jSkill { padding: 10px; border: 1px solid rgba(143,195,255,0.22); border-radius: 6px; background: rgba(16, 28, 48, 0.75); display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+.jLv.locked, .jSkill.locked { opacity: 0.45; }
+.jLv.beaten, .jSkill.owned { border-color: #7ee09b; }
+.jSkill.ready { border-color: var(--gold); }
+.jLv button, .jSkill button { margin-top: 6px; padding: 5px 8px; font-size: 12px; }
+.lvTop { display: flex; justify-content: space-between; color: var(--ice); font-size: 11px; }
+.jMap { width: 100%; max-width: 520px; border: 1px solid var(--line); border-radius: 6px; align-self: center; }
+.jClues li { margin-bottom: 6px; line-height: 1.5; }
+.jSkillHead { display: flex; justify-content: space-between; padding: 8px 12px; background: rgba(16,28,48,0.8); border-radius: 6px; border: 1px solid var(--line); }
+.gold { color: var(--gold); font-weight: 700; }
+.dim { color: var(--ink-dim); }
+.small { font-size: 11px; }
+
+/* Bar energi terbang */
+.barWrap.fly { height: 11px; border-color: rgba(190, 160, 255, 0.4); }
+#flyFill { background: linear-gradient(90deg, #6b52b8, #b9a4ff); }
+#flyWrap.low #flyFill { background: linear-gradient(90deg, #a8553a, #e69a6a); }
+#flyText { position: absolute; inset: 0; font-size: 9px; line-height: 11px; text-align: center; color: #fff; letter-spacing: 0.08em; font-weight: 700; }

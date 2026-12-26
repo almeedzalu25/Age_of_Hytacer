@@ -1,0 +1,10 @@
+/* interface.css — overlay, loading, kontrol umum */
+.overlay { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; background: radial-gradient(ellipse at 50% 40%, #12223c 0%, #060a14 75%); }
+.overlay.warn { z-index: 100; background: rgba(5, 8, 15, 0.96); }
+.panel { max-width: 560px; padding: 28px 32px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; line-height: 1.55; }
+.panel h2 { margin-top: 0; font-family: var(--serif); color: var(--gold); }
+.loadBox { width: min(520px, 86vw); text-align: center; }
+.loadBox .logo { font-family: var(--serif); letter-spacing: 0.28em; font-size: 22px; color: var(--ice); margin-bottom: 22px; }
+#loadText { color: var(--ink-dim); margin-bottom: 12px; font-size: 14px; }
+.bar { height: 6px; background: rgba(255, 255, 255, 0.1); border-radius: 3px; overflow: hidden; }
+#loadFill { height: 100%; width: 0%; background: linear-gradient(90deg, #4f8fe0, #bfe0ff); transition: width 0.15s; }

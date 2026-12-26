@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Canon of Hytacer</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/interface.css">
+  <link rel="stylesheet" href="css/hud.css">
+  <link rel="stylesheet" href="css/menus.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="loading" class="overlay">
+    <div class="loadBox">
+      <div class="logo">THE CANON OF HYTACER</div>
+      <div id="loadText">Memuat dunia…</div>
+      <div class="bar"><div id="loadFill"></div></div>
+    </div>
+  </div>
+
+  <!-- ================= HUD ================= -->
+  <div id="hud" hidden>
+    <div id="vignette"></div>
+
+    <!-- Kompas tujuan -->
+    <div id="compass" hidden>
+      <div class="compassLine"></div>
+      <div id="compassMark">◆</div>
+      <div id="compassLabel"></div>
+    </div>
+    <div id="worldMark" hidden><div class="wmIcon">◆</div><div id="worldMarkDist"></div></div>
+
+    <!-- Panel misi aktif kiri atas -->
+    <div id="questHud" hidden>
+      <div id="questTitle"></div>
+      <div id="questObj"></div>
+      <div class="questHint">[J] Jurnal · [K] Skill</div>
+    </div>
+
+    <!-- Bar Lucan: HP, Stamina, Serangan Langit -->
+    <div id="hudBars">
+      <div class="hudName">Lucan <span id="hudXp"></span></div>
+      <div class="barWrap hp"><div id="hpFill"></div><span id="hpText"></span></div>
+      <div class="barWrap st"><div id="stFill"></div></div>
+      <div id="flyWrap" class="barWrap fly"><div id="flyFill"></div><span id="flyText">TERBANG [G]</span></div>
+      <div id="skyWrap" class="barWrap sky"><div id="skyFill"></div><span id="skyText">LANGIT 0%</span></div>
+    </div>
+
+    <!-- Meter kombo massal -->
+    <div id="comboBox" hidden>
+      <div id="comboNum">0 HIT</div>
+      <div id="comboSub">KOMBO</div>
+    </div>
+
+    <div id="hudInfo">
+      <div id="hudTime"></div><div id="hudWeather"></div><div id="hudPlace"></div><div id="hudKills"></div>
+    </div>
+
+    <!-- Target biasa + bar poise -->
+    <div id="targetBox" hidden>
+      <div id="targetName"></div>
+      <div class="barWrap enemy"><div id="targetFill"></div></div>
+      <div class="barWrap poise"><div id="targetPoiseFill"></div></div>
+    </div>
+
+    <!-- Bar Boss besar di bawah layar -->
+    <div id="bossBar" hidden>
+      <div class="bossHead"><span id="bossName"></span><span id="bossEpithet"></span></div>
+      <div class="barWrap bossHp"><div id="bossFill"></div><div id="bossTicks"></div></div>
+      <div class="bossFoot"><div class="barWrap poise bossPoise"><div id="bossPoiseFill"></div></div><span id="bossPhase"></span></div>
+    </div>
+
+    <div id="lockMark" hidden></div>
+    <div id="crosshair"></div>
+    <div id="prompt" hidden><span class="key" id="promptKey">E</span><span id="promptLabel"></span></div>
+    <div id="combatText"></div>
+    <div id="toast" hidden></div>
+    <div id="dialog" hidden><div id="dialogName"></div><div id="dialogText"></div></div>
+    <div id="hints">
+      <b>WASD</b> gerak · <b>Shift</b> sprint · <b>Klik kiri</b> kombo · <b>R</b> berat · <b>Klik kanan</b> blok/parry · <b>Q</b> guling (Shift+Q panjang) · <b>F</b> Serangan Langit · <b>J</b> jurnal · <b>K</b> skill · <b>Tab</b> lock-on · <b>G</b> terbang (<b>Spasi</b> naik, <b>C</b> turun) · <b>E</b> interaksi · <b>F3</b> debug
+    </div>
+  </div>
+
+  <div id="debug" hidden><div id="debugInfo"></div><div id="debugTune"></div></div>
+
+  <!-- ================= JURNAL / PETA / 33 LEVEL / SKILL ================= -->
+  <div id="journalPanel" class="screen overlayPanel" hidden>
+    <div class="jShell">
+      <div class="jHeader">
+        <h2>Jurnal Perjalanan Hytacer</h2>
+        <button id="btnCloseJournal">Tutup [J]</button>
+      </div>
+      <div class="jTabs">
+        <button data-jtab="missions">Misi</button>
+        <button data-jtab="levels">33 Level & Raja</button>
+        <button data-jtab="map">Peta Area</button>
+        <button data-jtab="clues">Petunjuk</button>
+        <button data-jtab="skills">Pohon Skill</button>
+      </div>
+      <div id="journalBody" class="jBody"></div>
+    </div>
+  </div>
+
+  <!-- ================= MENU ================= -->
+  <div id="menuLayer">
+    <div id="mainMenu" class="screen">
+      <div class="titleBlock">
+        <div class="eyebrow">Galaksi Deveron · Planet Hytacer</div>
+        <h1>THE CANON OF HYTACER</h1>
+        <div class="sub">Hytacer the King — Frost Valley</div>
+      </div>
+      <div class="menuCol">
+        <button id="btnContinue" class="primary" hidden>Lanjutkan</button>
+        <button id="btnNew" class="primary">Permainan Baru</button>
+        <label class="seedRow">Seed dunia <input id="seedInput" type="text" spellcheck="false"></label>
+        <button id="btnLoad">Muat Permainan</button>
+        <button id="btnSettings">Pengaturan</button>
+        <button id="btnControls">Kontrol</button>
+        <button id="btnCanon">Kanon Dunia</button>
+      </div>
+      <div class="menuFoot">v1.2.0 • Three.js • Guling, Kombo Massal, Serangan Langit, Misi & 33 Raja (Seluruh Babak I–III detail)</div>
+    </div>
+
+    <div id="pauseMenu" class="screen" hidden>
+      <h2>Jeda</h2>
+      <div class="menuCol">
+        <button id="btnResume" class="primary">Lanjutkan</button>
+        <button id="btnSave">Simpan</button>
+        <button id="btnPauseLoad">Muat</button>
+        <button id="btnPauseSettings">Pengaturan</button>
+        <button id="btnPauseControls">Kontrol</button>
+        <button id="btnQuit">Menu Utama</button>
+      </div>
+    </div>
+
+    <div id="settingsPanel" class="screen" hidden>
+      <h2>Pengaturan</h2>
+      <div class="form">
+        <label>Kualitas grafis
+          <select id="setQuality"><option value="low">Rendah</option><option value="medium">Sedang</option><option value="high">Tinggi</option><option value="ultra">Ultra</option></select></label>
+        <label>Jarak render (chunk) <input id="setView" type="range" min="1" max="8" step="1"><output id="outView"></output></label>
+        <label>Bayangan <input id="setShadows" type="checkbox"></label>
+        <label>Kualitas adaptif otomatis <input id="setAdaptive" type="checkbox"></label>
+        <label>Salju <input id="setSnow" type="range" min="0" max="1" step="0.1"><output id="outSnow"></output></label>
+        <label>Volume <input id="setVolume" type="range" min="0" max="1" step="0.05"><output id="outVolume"></output></label>
+        <label>Sensitivitas mouse <input id="setSens" type="range" min="0.3" max="2.5" step="0.1"><output id="outSens"></output></label>
+        <label>Invert sumbu Y <input id="setInvert" type="checkbox"></label>
+        <label>Camera shake <input id="setShake" type="range" min="0" max="1" step="0.1"><output id="outShake"></output></label>
+      </div>
+      <button class="back" data-back>Kembali</button>
+    </div>
+
+    <div id="controlsPanel" class="screen" hidden>
+      <h2>Kontrol</h2>
+      <p class="hint">Klik sebuah aksi lalu tekan tombol/klik mouse baru untuk mengganti.</p>
+      <div id="controlsList" class="rebind"></div>
+      <div class="row"><button id="btnResetControls">Atur ulang</button><button class="back" data-back>Kembali</button></div>
+    </div>
+
+    <div id="savePanel" class="screen" hidden>
+      <h2 id="saveTitle">Simpan / Muat</h2>
+      <div id="slotList" class="slots"></div>
+      <button class="back" data-back>Kembali</button>
+    </div>
+
+    <div id="canonPanel" class="screen" hidden>
+      <h2>Kanon Dunia</h2>
+      <div id="canonText" class="canonText"></div>
+      <button class="back" data-back>Kembali</button>
+    </div>
+
+    <div id="deathScreen" class="screen dim" hidden>
+      <h2>Lucan gugur</h2>
+      <p>Perjalanan sang raja yang menyamar belum berakhir.</p>
+      <div class="menuCol"><button id="btnRespawn" class="primary">Bangkit di titik terakhir</button><button id="btnDeathMenu">Menu Utama</button></div>
+    </div>
+  </div>
+
+  <!-- Bundel skrip biasa (bukan module) agar bisa dibuka langsung via file://. Sumber modular ada di js/ (lihat README, "Membangun ulang"). -->
+  <script src="dist/game.bundle.js"></script>
+</body>
+</html>
